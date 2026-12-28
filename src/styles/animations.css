@@ -1,0 +1,401 @@
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  translate: var(--px) 0;
+  color: var(--pink);
+  isolation: isolate;
+  will-change: translate;
+}
+
+.particles span {
+  position: absolute;
+  top: 105%;
+  display: block;
+  opacity: 0;
+  animation: premiumRise linear infinite;
+  will-change: transform, opacity;
+  text-shadow:
+    0 0 8px currentColor,
+    0 0 18px #ffb6c955;
+  filter: drop-shadow(0 0 8px #ffb6c966);
+}
+
+.premium-particles span:nth-child(3n) {
+  color: var(--gold);
+  text-shadow: 0 0 12px #d4a37388;
+}
+
+.premium-particles span:nth-child(4n) {
+  color: var(--blush);
+}
+
+.premium-particles span:nth-child(5n) {
+  filter: blur(0.5px);
+}
+
+.fall span {
+  animation-name: fall;
+}
+
+.confetti span:nth-child(3n) {
+  color: var(--gold);
+}
+
+.confetti span:nth-child(3n+1) {
+  color: var(--cream);
+}
+
+/* Rising particles */
+
+@keyframes rise {
+  0% {
+    top: 105%;
+    opacity: 0;
+    transform: translateX(0) rotate(0);
+  }
+
+  20%,
+  70% {
+    opacity: 0.7;
+  }
+
+  100% {
+    top: -8%;
+    opacity: 0;
+    transform: translateX(35px) rotate(40deg);
+  }
+}
+
+/* Falling particles */
+
+@keyframes fall {
+  0% {
+    top: -8%;
+    opacity: 0;
+    transform: rotate(0);
+  }
+
+  15%,
+  80% {
+    opacity: 0.8;
+  }
+
+  100% {
+    top: 105%;
+    opacity: 0;
+    transform: translateX(60px) rotate(540deg);
+  }
+}
+
+/* Premium floating movement */
+
+@keyframes premiumRise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rotate)) scale(0.7);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translate3d(var(--drift), -55vh, 0) rotate(calc(var(--rotate) + 100deg)) scale(1);
+    opacity: 0.65;
+  }
+
+  85% {
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translate3d(calc(var(--drift) * -0.5), -115vh, 0) rotate(calc(var(--rotate) + 220deg)) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   GENERAL ANIMATIONS
+========================================= */
+
+@keyframes drift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes beat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  15%,
+  45% {
+    transform: scale(1.18);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes flicker {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.8, 1.15);
+    opacity: 0.8;
+  }
+}
+
+@keyframes eq {
+  0% {
+    height: 15%;
+  }
+
+  50% {
+    height: 100%;
+  }
+
+  100% {
+    height: 35%;
+  }
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes softGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 15px #ffb6c933;
+  }
+
+  50% {
+    box-shadow: 0 0 30px #ffb6c977;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation utility classes */
+
+.big-heart {
+  display: inline-block;
+  color: var(--pink);
+  font-size: 6rem;
+  animation: beat 1.6s infinite;
+  filter: drop-shadow(0 0 30px var(--pink));
+}
+
+.reveal {
+  animation: reveal 2.5s ease both;
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease both;
+}
+
+.soft-glow {
+  animation: softGlow 3s ease-in-out infinite;
+}
+
+/* =========================================
+   ROMANTIC BACKGROUND
+========================================= */
+
+.romance-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+/* Blooming roses */
+
+.blooming-roses {
+  position: absolute;
+  inset: 0;
+}
+
+.blooming-roses span {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  transform: scale(0) rotate(-35deg);
+  transform-origin: center;
+  filter: drop-shadow(0 0 10px #ff789c88);
+  animation: roseBloom ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes roseBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-35deg);
+  }
+
+  20% {
+    opacity: 0.35;
+    transform: scale(0.65) rotate(0deg);
+  }
+
+  40% {
+    opacity: 0.5;
+    transform: scale(1) rotate(12deg);
+  }
+
+  65% {
+    opacity: 0.4;
+    transform: scale(1.08) rotate(-8deg);
+  }
+
+  85% {
+    opacity: 0.2;
+    transform: scale(0.9) rotate(5deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(35deg);
+  }
+}
+
+/* Falling I love you messages */
+
+.love-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.love-particles span {
+  position: absolute;
+  top: -8%;
+  color: var(--blush);
+  white-space: nowrap;
+  font-family: 'Great Vibes', cursive;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 8px #ffb6c9,
+    0 0 16px #ff789c88;
+  opacity: 0;
+  animation: fallingLove linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes fallingLove {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(-8deg);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.65;
+  }
+
+  35% {
+    transform: translate3d(var(--drift), 35vh, 0) rotate(5deg);
+    opacity: 0.7;
+  }
+
+  70% {
+    transform: translate3d(0, 75vh, 0) rotate(-5deg);
+    opacity: 0.5;
+  }
+
+  90% {
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translate3d(var(--drift), 115vh, 0) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   RESPONSIVE ANIMATIONS
+========================================= */
+
+@media (max-width: 600px) {
+  .blooming-roses span {
+    filter: drop-shadow(0 0 6px #ff789c77);
+  }
+
+  .love-particles span {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .particles,
+  .romance-background {
+    display: none;
+  }
+}
